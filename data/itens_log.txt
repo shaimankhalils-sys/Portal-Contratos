@@ -1,35 +1,4 @@
-[15:05:27] Contratos vigentes no PNCP a ler agora: 849
-[15:05:44]   25/849 contratos
-[15:06:01]   50/849 contratos
-[15:06:20]   75/849 contratos
-[15:06:36]   100/849 contratos
-[15:06:53]   125/849 contratos
-[15:07:09]   150/849 contratos
-[15:07:28]   175/849 contratos
-[15:07:44]   200/849 contratos
-[15:08:02]   225/849 contratos
-[15:08:18]   250/849 contratos
-[15:08:35]   275/849 contratos
-[15:08:52]   300/849 contratos
-[15:09:07]   325/849 contratos
-[15:09:23]   350/849 contratos
-[15:09:38]   375/849 contratos
-[15:09:53]   400/849 contratos
-[15:10:08]   425/849 contratos
-[15:10:24]   450/849 contratos
-[15:10:40]   475/849 contratos
-[15:10:55]   500/849 contratos
-[15:11:10]   525/849 contratos
-[15:11:25]   550/849 contratos
-[15:11:40]   575/849 contratos
-[15:11:53]   600/849 contratos
-[15:12:07]   625/849 contratos
-[15:12:22]   650/849 contratos
-[15:12:36]   675/849 contratos
-[15:12:50]   700/849 contratos
-[15:13:04]   725/849 contratos
-[15:13:18]   750/849 contratos
-[15:13:32]   775/849 contratos
-[15:13:46]   800/849 contratos
-[15:14:00]   825/849 contratos
-[15:14:14] Lidos agora: 849 | erros: 0 | sem contratação vinculada: 0 | contratos com itens: 743 de 927 | termos aditivos: 469
+[00:12:31] Contratos vigentes no PNCP a ler agora: 64
+[00:12:49]   25/64 contratos
+[00:13:04]   50/64 contratos
+[00:13:12] Lidos agora: 64 | erros: 0 | sem contratação vinculada: 0 | contratos com itens: 901 de 927 | termos aditivos: 469

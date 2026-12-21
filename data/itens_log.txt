@@ -1,4 +1,2 @@
-[00:12:31] Contratos vigentes no PNCP a ler agora: 64
-[00:12:49]   25/64 contratos
-[00:13:04]   50/64 contratos
-[00:13:12] Lidos agora: 64 | erros: 0 | sem contratação vinculada: 0 | contratos com itens: 901 de 927 | termos aditivos: 469
+[18:39:37] Contratos vigentes no PNCP a ler agora: 0
+[18:39:37] Lidos agora: 0 | erros: 0 | sem contratação vinculada: 0 | contratos com itens: 927 de 927 | termos aditivos: 469

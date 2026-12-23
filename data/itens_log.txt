@@ -1,2 +1,131 @@
-[16:30:20] Contratos vigentes no PNCP a ler agora: 0
-[16:30:20] Lidos agora: 0 | erros: 0 | sem contratação vinculada: 0 | contratos com itens: 927 de 927 | termos aditivos: 469
+[01:03:05] Contratos vigentes no PNCP a ler agora: 849
+[01:05:58]   aviso: dados gerais da contratação 13650403000128-1-000279/2025 indisponíveis (<urlopen error timed out>)
+[01:08:51]   erro em 3-1157-2025 (compra 13650403000128-1-000279/2025): URLError: <urlopen error timed out>
+[01:08:51] Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 1357, in do_open
+    h.request(req.get_method(), req.selector, req.data, headers,
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1386, in request
+    self._send_request(method, url, body, headers, encode_chunked)
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1432, in _send_request
+    self.endheaders(body, encode_chunked=encode_chunked)
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1381, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1141, in _send_output
+    self.send(msg)
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1085, in send
+    self.connect()
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1520, in connect
+    super().connect()
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1051, in connect
+    self.sock = self._create_connection(
+                ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/socket.py", line 865, in create_connection
+    raise exceptions[0]
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/socket.py", line 850, in create_connection
+    sock.connect(sa)
+TimeoutError: timed out
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/runner/work/Portal-Contratos/Portal-Contratos/scripts/pncp_itens.py", line 225, in main
+    c = ler_compra(p["compra"])
+        ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Portal-Contratos/Portal-Contratos/scripts/pncp_itens.py", line 103, in ler_compra
+    lote = get(f"{base}/itens?pagina={pagina}&tamanhoPagina=100") or []
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Portal-Contratos/Portal-Contratos/scripts/pncp_itens.py", line 54, in get
+    with urllib.request.urlopen(req, timeout=40) as r:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 215, in urlopen
+    return opener.open(url, data, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 515, in open
+    response = self._open(req, data)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 532, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 492, in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 1405, in https_open
+    return self.do_open(http.client.HTTPSConnection, req,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 1360, in do_open
+    raise URLError(err)
+urllib.error.URLError: <urlopen error timed out>
+
+[01:11:44]   aviso: dados gerais da contratação 13650403000128-1-000597/2025 indisponíveis (<urlopen error timed out>)
+[01:14:37]   erro em 2-1158-2025 (compra 13650403000128-1-000597/2025): URLError: <urlopen error timed out>
+[01:14:37] Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 1357, in do_open
+    h.request(req.get_method(), req.selector, req.data, headers,
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1386, in request
+    self._send_request(method, url, body, headers, encode_chunked)
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1432, in _send_request
+    self.endheaders(body, encode_chunked=encode_chunked)
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1381, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1141, in _send_output
+    self.send(msg)
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1085, in send
+    self.connect()
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1520, in connect
+    super().connect()
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1051, in connect
+    self.sock = self._create_connection(
+                ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/socket.py", line 865, in create_connection
+    raise exceptions[0]
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/socket.py", line 850, in create_connection
+    sock.connect(sa)
+TimeoutError: timed out
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/runner/work/Portal-Contratos/Portal-Contratos/scripts/pncp_itens.py", line 225, in main
+    c = ler_compra(p["compra"])
+        ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Portal-Contratos/Portal-Contratos/scripts/pncp_itens.py", line 103, in ler_compra
+    lote = get(f"{base}/itens?pagina={pagina}&tamanhoPagina=100") or []
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Portal-Contratos/Portal-Contratos/scripts/pncp_itens.py", line 54, in get
+    with urllib.request.urlopen(req, timeout=40) as r:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 215, in urlopen
+    return opener.open(url, data, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 515, in open
+    response = self._open(req, data)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 532, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 492, in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 1405, in https_open
+    return self.do_open(http.client.HTTPSConnection, req,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 1360, in do_open
+    raise URLError(err)
+urllib.error.URLError: <urlopen error timed out>
+
+[01:17:30]   aviso: dados gerais da contratação 13650403000128-1-000648/2025 indisponíveis (<urlopen error timed out>)
+[01:20:23]   erro em 3-1159-2025 (compra 13650403000128-1-000648/2025): URLError: <urlopen error timed out>
+[01:23:16]   aviso: dados gerais da contratação 13650403000128-1-000648/2025 indisponíveis (<urlopen error timed out>)
+[01:26:09]   erro em 3-1160-2025 (compra 13650403000128-1-000648/2025): URLError: <urlopen error timed out>
+[01:29:02]   aviso: dados gerais da contratação 13650403000128-1-000597/2025 indisponíveis (<urlopen error timed out>)
+[01:31:55]   erro em 2-1162-2025 (compra 13650403000128-1-000597/2025): URLError: <urlopen error timed out>
+[01:34:48]   aviso: dados gerais da contratação 13650403000128-1-000597/2025 indisponíveis (<urlopen error timed out>)
+[01:37:41]   erro em 2-1163-2025 (compra 13650403000128-1-000597/2025): URLError: <urlopen error timed out>
+[01:40:34]   aviso: dados gerais da contratação 13650403000128-1-000675/2025 indisponíveis (<urlopen error timed out>)
+[01:43:26]   erro em 3-1164-2025 (compra 13650403000128-1-000675/2025): URLError: <urlopen error timed out>
+[01:46:19]   aviso: dados gerais da contratação 13650403000128-1-000597/2025 indisponíveis (<urlopen error timed out>)
+[01:49:12]   erro em 2-1165-2025 (compra 13650403000128-1-000597/2025): URLError: <urlopen error timed out>
+[01:52:05]   aviso: dados gerais da contratação 13650403000128-1-000077/2025 indisponíveis (<urlopen error timed out>)
+[01:54:58]   erro em 3-1166-2025 (compra 13650403000128-1-000077/2025): URLError: <urlopen error timed out>
+[01:54:58] Limite de tempo atingido; o restante fica para a próxima execução.
+[01:54:58] Lidos agora: 0 | erros: 9 | sem contratação vinculada: 0 | contratos com itens: 927 de 927 | termos aditivos: 469

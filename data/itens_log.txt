@@ -1,12 +1,128 @@
-[16:19:32] Contratos vigentes no PNCP a ler agora: 849
-[16:23:24]   25/849 contratos
-[16:29:03]   50/849 contratos
-[16:36:04]   75/849 contratos
-[16:42:18]   100/849 contratos
-[16:50:30]   125/849 contratos
-[16:55:57]   150/849 contratos
-[17:00:11]   175/849 contratos
-[17:04:47]   200/849 contratos
-[17:09:03]   225/849 contratos
-[17:09:38] Limite de tempo atingido; o restante fica para a próxima execução.
-[17:09:38] Lidos agora: 230 | erros: 0 | sem contratação vinculada: 0 | contratos com itens: 920 de 927 | termos aditivos: 469
+[01:11:55] Contratos vigentes no PNCP a ler agora: 683
+[01:14:47]   erro em 2-805-2026 (compra 13650403000128-1-000488/2026): URLError: <urlopen error timed out>
+[01:14:47] Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 1357, in do_open
+    h.request(req.get_method(), req.selector, req.data, headers,
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1386, in request
+    self._send_request(method, url, body, headers, encode_chunked)
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1432, in _send_request
+    self.endheaders(body, encode_chunked=encode_chunked)
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1381, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1141, in _send_output
+    self.send(msg)
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1085, in send
+    self.connect()
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1520, in connect
+    super().connect()
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1051, in connect
+    self.sock = self._create_connection(
+                ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/socket.py", line 865, in create_connection
+    raise exceptions[0]
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/socket.py", line 850, in create_connection
+    sock.connect(sa)
+TimeoutError: timed out
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/runner/work/Portal-Contratos/Portal-Contratos/scripts/pncp_itens.py", line 234, in main
+    aditivos = ler_termos(cnpj_orgao, p["ano"], p["seq"])
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Portal-Contratos/Portal-Contratos/scripts/pncp_itens.py", line 174, in ler_termos
+    termos = get(f"{API}/{cnpj}/contratos/{ano}/{seq}/termos") or []
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Portal-Contratos/Portal-Contratos/scripts/pncp_itens.py", line 54, in get
+    with urllib.request.urlopen(req, timeout=40) as r:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 215, in urlopen
+    return opener.open(url, data, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 515, in open
+    response = self._open(req, data)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 532, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 492, in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 1405, in https_open
+    return self.do_open(http.client.HTTPSConnection, req,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 1360, in do_open
+    raise URLError(err)
+urllib.error.URLError: <urlopen error timed out>
+
+[01:17:39]   erro em 2-806-2026 (compra 13650403000128-1-000490/2026): URLError: <urlopen error timed out>
+[01:17:39] Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 1357, in do_open
+    h.request(req.get_method(), req.selector, req.data, headers,
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1386, in request
+    self._send_request(method, url, body, headers, encode_chunked)
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1432, in _send_request
+    self.endheaders(body, encode_chunked=encode_chunked)
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1381, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1141, in _send_output
+    self.send(msg)
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1085, in send
+    self.connect()
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1520, in connect
+    super().connect()
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1051, in connect
+    self.sock = self._create_connection(
+                ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/socket.py", line 865, in create_connection
+    raise exceptions[0]
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/socket.py", line 850, in create_connection
+    sock.connect(sa)
+TimeoutError: timed out
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/runner/work/Portal-Contratos/Portal-Contratos/scripts/pncp_itens.py", line 234, in main
+    aditivos = ler_termos(cnpj_orgao, p["ano"], p["seq"])
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Portal-Contratos/Portal-Contratos/scripts/pncp_itens.py", line 174, in ler_termos
+    termos = get(f"{API}/{cnpj}/contratos/{ano}/{seq}/termos") or []
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Portal-Contratos/Portal-Contratos/scripts/pncp_itens.py", line 54, in get
+    with urllib.request.urlopen(req, timeout=40) as r:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 215, in urlopen
+    return opener.open(url, data, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 515, in open
+    response = self._open(req, data)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 532, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 492, in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 1405, in https_open
+    return self.do_open(http.client.HTTPSConnection, req,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 1360, in do_open
+    raise URLError(err)
+urllib.error.URLError: <urlopen error timed out>
+
+[01:20:32]   erro em 2-807-2026 (compra 13650403000128-1-000492/2026): URLError: <urlopen error timed out>
+[01:23:24]   erro em 2-808-2026 (compra 13650403000128-1-000491/2026): URLError: <urlopen error timed out>
+[01:26:16]   erro em 2-817-2026 (compra 13650403000128-1-000496/2026): URLError: <urlopen error timed out>
+[01:29:08]   erro em 2-823-2026 (compra 13650403000128-1-000503/2026): URLError: <urlopen error timed out>
+[01:32:01]   erro em 2-824-2026 (compra 13650403000128-1-000504/2026): URLError: <urlopen error timed out>
+[01:34:53]   erro em 2-846-2026 (compra 13650403000128-1-000513/2026): URLError: <urlopen error timed out>
+[01:37:45]   erro em 2-847-2026 (compra 13650403000128-1-000512/2026): URLError: <urlopen error timed out>
+[01:40:37]   erro em 2-848-2026 (compra 13650403000128-1-000511/2026): URLError: <urlopen error timed out>
+[01:43:30]   erro em 2-849-2026 (compra 13650403000128-1-000534/2026): URLError: <urlopen error timed out>
+[01:46:22]   erro em 2-856-2026 (compra 13650403000128-1-000535/2026): URLError: <urlopen error timed out>
+[01:49:14]   erro em 2-863-2026 (compra 13650403000128-1-000524/2026): URLError: <urlopen error timed out>
+[01:52:06]   erro em 2-862-2026 (compra 13650403000128-1-000523/2026): URLError: <urlopen error timed out>
+[01:54:59]   erro em 2-865-2026 (compra 13650403000128-1-000525/2026): URLError: <urlopen error timed out>
+[01:54:59] Os 15 primeiros contratos falharam; parando para investigar.
+[01:54:59] Lidos agora: 0 | erros: 15 | sem contratação vinculada: 0 | contratos com itens: 927 de 927 | termos aditivos: 469

@@ -1,6 +1,6 @@
-[01:11:55] Contratos vigentes no PNCP a ler agora: 683
-[01:14:47]   erro em 2-805-2026 (compra 13650403000128-1-000488/2026): URLError: <urlopen error timed out>
-[01:14:47] Traceback (most recent call last):
+[16:10:56] Contratos vigentes no PNCP a ler agora: 683
+[16:13:49]   erro em 2-805-2026 (compra 13650403000128-1-000488/2026): URLError: <urlopen error timed out>
+[16:13:49] Traceback (most recent call last):
   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 1357, in do_open
     h.request(req.get_method(), req.selector, req.data, headers,
   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1386, in request
@@ -55,8 +55,8 @@ Traceback (most recent call last):
     raise URLError(err)
 urllib.error.URLError: <urlopen error timed out>
 
-[01:17:39]   erro em 2-806-2026 (compra 13650403000128-1-000490/2026): URLError: <urlopen error timed out>
-[01:17:39] Traceback (most recent call last):
+[16:16:41]   erro em 2-806-2026 (compra 13650403000128-1-000490/2026): URLError: <urlopen error timed out>
+[16:16:41] Traceback (most recent call last):
   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 1357, in do_open
     h.request(req.get_method(), req.selector, req.data, headers,
   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/http/client.py", line 1386, in request
@@ -111,18 +111,18 @@ Traceback (most recent call last):
     raise URLError(err)
 urllib.error.URLError: <urlopen error timed out>
 
-[01:20:32]   erro em 2-807-2026 (compra 13650403000128-1-000492/2026): URLError: <urlopen error timed out>
-[01:23:24]   erro em 2-808-2026 (compra 13650403000128-1-000491/2026): URLError: <urlopen error timed out>
-[01:26:16]   erro em 2-817-2026 (compra 13650403000128-1-000496/2026): URLError: <urlopen error timed out>
-[01:29:08]   erro em 2-823-2026 (compra 13650403000128-1-000503/2026): URLError: <urlopen error timed out>
-[01:32:01]   erro em 2-824-2026 (compra 13650403000128-1-000504/2026): URLError: <urlopen error timed out>
-[01:34:53]   erro em 2-846-2026 (compra 13650403000128-1-000513/2026): URLError: <urlopen error timed out>
-[01:37:45]   erro em 2-847-2026 (compra 13650403000128-1-000512/2026): URLError: <urlopen error timed out>
-[01:40:37]   erro em 2-848-2026 (compra 13650403000128-1-000511/2026): URLError: <urlopen error timed out>
-[01:43:30]   erro em 2-849-2026 (compra 13650403000128-1-000534/2026): URLError: <urlopen error timed out>
-[01:46:22]   erro em 2-856-2026 (compra 13650403000128-1-000535/2026): URLError: <urlopen error timed out>
-[01:49:14]   erro em 2-863-2026 (compra 13650403000128-1-000524/2026): URLError: <urlopen error timed out>
-[01:52:06]   erro em 2-862-2026 (compra 13650403000128-1-000523/2026): URLError: <urlopen error timed out>
-[01:54:59]   erro em 2-865-2026 (compra 13650403000128-1-000525/2026): URLError: <urlopen error timed out>
-[01:54:59] Os 15 primeiros contratos falharam; parando para investigar.
-[01:54:59] Lidos agora: 0 | erros: 15 | sem contratação vinculada: 0 | contratos com itens: 927 de 927 | termos aditivos: 469
+[16:19:33]   erro em 2-807-2026 (compra 13650403000128-1-000492/2026): URLError: <urlopen error timed out>
+[16:22:25]   erro em 2-808-2026 (compra 13650403000128-1-000491/2026): URLError: <urlopen error timed out>
+[16:25:17]   erro em 2-817-2026 (compra 13650403000128-1-000496/2026): URLError: <urlopen error timed out>
+[16:28:09]   erro em 2-823-2026 (compra 13650403000128-1-000503/2026): URLError: <urlopen error timed out>
+[16:31:02]   erro em 2-824-2026 (compra 13650403000128-1-000504/2026): URLError: <urlopen error timed out>
+[16:33:54]   erro em 2-846-2026 (compra 13650403000128-1-000513/2026): URLError: <urlopen error timed out>
+[16:36:46]   erro em 2-847-2026 (compra 13650403000128-1-000512/2026): URLError: <urlopen error timed out>
+[16:39:38]   erro em 2-848-2026 (compra 13650403000128-1-000511/2026): URLError: <urlopen error timed out>
+[16:42:30]   erro em 2-849-2026 (compra 13650403000128-1-000534/2026): URLError: <urlopen error timed out>
+[16:45:22]   erro em 2-856-2026 (compra 13650403000128-1-000535/2026): URLError: <urlopen error timed out>
+[16:48:15]   erro em 2-863-2026 (compra 13650403000128-1-000524/2026): URLError: <urlopen error timed out>
+[16:51:07]   erro em 2-862-2026 (compra 13650403000128-1-000523/2026): URLError: <urlopen error timed out>
+[16:53:59]   erro em 2-865-2026 (compra 13650403000128-1-000525/2026): URLError: <urlopen error timed out>
+[16:53:59] Os 15 primeiros contratos falharam; parando para investigar.
+[16:53:59] Lidos agora: 0 | erros: 15 | sem contratação vinculada: 0 | contratos com itens: 927 de 927 | termos aditivos: 469

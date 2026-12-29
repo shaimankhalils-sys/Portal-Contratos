@@ -164,6 +164,7 @@ td .t2{color:var(--ink-3);font-size:12.5px}
 .hit{margin-top:4px;font-size:12px;color:var(--ink-2);background:var(--surface-2);border-radius:6px;padding:3px 8px;display:inline-block;max-width:100%}
 mark{background:#fde68a;color:#111;border-radius:2px;padding:0 1px}
 tr.item-hit>td{background:rgba(253,230,138,.18)}
+.aviso-itens{margin-bottom:8px;padding:8px 10px;border-radius:8px;border:1px solid #f5c26b;background:rgba(245,194,107,.15);font-size:13px}
 .clip{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .badge{display:inline-flex;align-items:center;gap:5px;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
 .badge::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
@@ -836,7 +837,8 @@ async function carregarItens(r) {
   const srp = r.kbf && r.kbf.srp;
   const doPdf = r.kbf && r.kbf.fonte_itens === "PDF do contrato";
   const doPortal = r.kbf && r.kbf.fonte_itens === "Portal da Transparência";
-  box.innerHTML = `${doPortal ? `<div class="muted" style="margin-bottom:8px">Itens cadastrados no Portal da Transparência${r.kbf.portal && r.kbf.portal.lido ? `, lidos em ${fmtD(r.kbf.portal.lido)}` : ""}.${r.hist && r.hist.length ? " Itens acrescidos ou suprimidos por aditivo aparecem na seção “Aditivos”." : ""}</div>`
+  const aviso = r.kbf && r.kbf.aviso_itens ? `<div class="aviso-itens">${esc(r.kbf.aviso_itens)}</div>` : "";
+  box.innerHTML = aviso + `${doPortal ? `<div class="muted" style="margin-bottom:8px">Itens cadastrados no Portal da Transparência${r.kbf.portal && r.kbf.portal.lido ? `, lidos em ${fmtD(r.kbf.portal.lido)}` : ""}.${r.hist && r.hist.length ? " Itens acrescidos ou suprimidos por aditivo aparecem na seção “Aditivos”." : ""}</div>`
     : doPdf ? `<div class="muted" style="margin-bottom:8px">Itens conforme o Anexo I do contrato publicado no PNCP${r.kbf.pdf ? ` · <a href="${esc(r.kbf.pdf)}" target="_blank" rel="noopener">abrir PDF ↗</a>` : ""}. Itens acrescidos ou suprimidos por aditivo aparecem na seção “Aditivos”.</div>`
     : r.kbf && r.kbf.fonte === "PNCP" ? `<div class="muted" style="margin-bottom:8px">Itens vencidos por este fornecedor na contratação de origem${r.kbf.compra_num ? ` (nº ${esc(r.kbf.compra_num)})` : ""}, segundo o PNCP.${srp ? " <b>Registro de preços:</b> a quantidade é a homologada na ata e pode ser maior que a deste contrato." : ""}</div>` : ""}
     <div class="tbl-wrap"><table class="mini"><thead><tr><th>#</th><th>Produto / serviço</th><th>Un.</th><th class="r">Qtd.</th><th class="r">Preço unit.</th><th class="r">Total</th></tr></thead>

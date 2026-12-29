@@ -10,12 +10,14 @@ navegador comum e uma pessoa acompanhando. A rotina baixa a versão mais recente
 execução; se o download falhar, reaplica a última leitura guardada em data/portal.json.
 
 Regras:
-  - itens do contrato: Portal da Transparência tem prioridade (dados cadastrados no sistema,
-    com a quantidade contratada); depois o PDF do contrato no PNCP; depois a contratação no PNCP;
+  - itens do contrato: o ideal é o Portal da Transparência bater com o contrato assinado. Quando
+    não bate (lista cortada nos 17 primeiros itens, soma diferente do valor, ou preço/quantidade
+    diferente do Anexo I) e o PDF do contrato no PNCP fecha, vale o PDF (decisão do Departamento
+    de Contratos, 29/12/2026). Sem PDF que feche, fica o portal, com aviso na ficha;
   - vale para vigentes e encerrados;
   - guarda, para conferência, o nº de aditivos, a situação e o valor que constam no portal.
 """
-import sys, os, re, json, unicodedata, datetime as dt
+import sys, os, re, glob, json, unicodedata, datetime as dt
 
 PASTA_ITENS = "data/itens"
 RESUMO = "data/portal.json"
@@ -119,7 +121,34 @@ def main(fonte, src_base, dest_itx):
         print("Sem exportação do Portal da Transparência; nada a fazer.")
         return
 
-    usados = 0
+    def perto(a, b, tol=0.01):
+        return a is not None and b is not None and abs(a - b) <= max(1.0, abs(b) * tol)
+
+    def iguais(a, b):
+        return a is not None and b is not None and abs(a - b) <= max(0.011, abs(b) * 0.002)
+
+    def batem_um_a_um(P, D):
+        if len(P) != len(D):
+            return False
+        livres = list(range(len(D)))
+        for a in P:
+            j = next((j for j in livres if iguais(a.get("qtd"), D[j].get("qtd")) and iguais(a.get("unit"), D[j].get("unit"))), None)
+            if j is None:
+                return False
+            livres.remove(j)
+        return True
+
+    valor = {r["n"]: r.get("v") for r in base["vigentes"] + base["encerrados"]}
+    pdf = {}
+    for f in glob.glob("data/pncp_anexos/*.json"):
+        m = json.load(open(f, encoding="utf-8"))
+        ct = m.get("contrato") or {}
+        if m.get("contrato_n") and ct.get("st") == "ok" and ct.get("itens"):
+            pdf[m["contrato_n"]] = ct
+    for c in contratos.values():
+        c.pop("aviso_itens", None)
+
+    usados = pelo_pdf = 0
     for n, p in resumo["contratos"].items():
         c = contratos.get(n)
         if c is None:
@@ -127,13 +156,35 @@ def main(fonte, src_base, dest_itx):
         c["portal"] = {"adt": p["adt"], "sit": p["sit"], "v": p["v"], "lido": resumo["lido"][:10]}
         arq = os.path.join(PASTA_ITENS, f"portal-{n}.json")
         if p["qi"] and os.path.exists(arq):
-            # o portal tem prioridade: copia para o arquivo que o site lê
-            with open(arq, encoding="utf-8") as fh, open(os.path.join(PASTA_ITENS, n + ".json"), "w", encoding="utf-8") as out:
-                out.write(fh.read())
+            P = json.load(open(arq, encoding="utf-8"))
+            V = valor.get(n)
+            cortado = len(P) == 17 and p.get("v") and p["ti"] < p["v"] * 0.99
+            portal_ok = not cortado and (V is None or perto(p["ti"], V))
+            ct = pdf.get(n)
+            D = (ct or {}).get("itens") or []
+            sd = round(sum(x.get("total") or 0 for x in D), 2)
+            td = (ct or {}).get("total_doc")
+            pdf_ok = bool(D) and (perto(sd, td) if td else perto(sd, V))
+            diverge = bool(D) and len(P) == len(D) and not batem_um_a_um(P, D)
+            # o PDF já está no arquivo do site quando pncp_anexos.py o aplicou (fonte "PDF do contrato")
+            if pdf_ok and (not portal_ok or diverge) and c.get("fonte_itens") == "PDF do contrato":
+                motivo = ("o portal trouxe só os 17 primeiros itens" if cortado else
+                          "o portal tem preço ou quantidade diferente do contrato" if diverge else
+                          "os itens do portal não somam o valor do contrato")
+                c["aviso_itens"] = f"Os itens do Portal da Transparência não batem com o contrato assinado ({motivo}). Por isso aqui estão os itens do Anexo I do contrato."
+                pelo_pdf += 1
+                continue
+            with open(os.path.join(PASTA_ITENS, n + ".json"), "w", encoding="utf-8") as out:
+                json.dump(P, out, ensure_ascii=False, separators=(",", ":"))
             c["fonte_itens"], c["qi"], c["ti"] = "Portal da Transparência", p["qi"], p["ti"]
+            if cortado:
+                c["aviso_itens"] = "O Portal da Transparência trouxe só os 17 primeiros itens deste contrato: a lista está incompleta."
+            elif diverge:
+                c["aviso_itens"] = "Os itens do Portal da Transparência têm preço ou quantidade diferente do Anexo I do contrato no PNCP. Confira."
             usados += 1
     json.dump(itx, open(dest_itx, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
-    print(f"Itens do Portal da Transparência aplicados em {usados} contratos")
+    print(f"Itens do Portal da Transparência aplicados em {usados} contratos; "
+          f"{pelo_pdf} ficaram com o Anexo I do contrato (PDF) porque o portal não bate")
 
 
 if __name__ == "__main__":

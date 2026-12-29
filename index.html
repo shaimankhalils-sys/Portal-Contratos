@@ -127,13 +127,14 @@ main{max-width:1320px;margin:0 auto;padding:20px}
 .top-list b{white-space:nowrap;flex:none}
 
 /* filtros */
-.filters{display:grid;grid-template-columns:minmax(200px,2fr) repeat(6,minmax(0,1fr)) auto;gap:8px;padding:12px;align-items:end}
+.filters{display:grid;grid-template-columns:repeat(6,minmax(0,1fr)) auto;gap:8px;padding:12px;align-items:end}
+.filters .search{grid-column:1/-1}  /* pesquisa ocupa a linha inteira; filtros ficam embaixo */
 .f label{display:block;font-size:11.5px;color:var(--ink-3);font-weight:500;margin:0 0 4px 2px}
 .f input,.f select{width:100%;height:36px;border:1px solid var(--line-2);border-radius:8px;background:var(--surface);padding:0 10px;outline:none}
 .f input:focus,.f select:focus{border-color:var(--ink);box-shadow:0 0 0 3px var(--focus)}
 .search{position:relative}
-.search input{padding-left:32px}
-.search svg{position:absolute;left:10px;bottom:10px;color:var(--ink-3)}
+.search input{padding-left:34px;height:40px;font-size:14px}
+.search svg{position:absolute;left:12px;bottom:13px;color:var(--ink-3)}
 .btns{display:flex;gap:6px}
 .btn{height:36px;padding:0 12px;border-radius:8px;border:1px solid var(--line-2);background:var(--surface);cursor:pointer;font-weight:500;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;text-decoration:none;color:var(--ink)}
 .btn:hover{background:var(--surface-2)}
@@ -735,7 +736,7 @@ function renderAdt() {
   $("#app").innerHTML = !ITX.atualizado_em
     ? `<section class="panel"><div class="note">Os termos aditivos são lidos do PNCP pela rotina automática. Assim que a primeira leitura terminar, eles aparecem aqui com o valor anterior, o valor novo e a diferença de cada termo.</div></section>`
     : `<section class="kpis">${kp("reajuste","var(--blue)")}${kp("reequilibrio","var(--amber)")}${kp("repactuacao","var(--yellow)")}${kp("acrescimo","var(--green)")}${kp("supressao","var(--red)")}${kp("prazo","var(--ink-3)")}</section>
-    <section class="panel"><div class="filters" style="grid-template-columns:minmax(200px,2fr) repeat(2,minmax(0,1fr)) auto">
+    <section class="panel"><div class="filters" style="grid-template-columns:repeat(2,minmax(0,1fr)) auto">
       <div class="f search"><label for="aq">Pesquisar</label>
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
         <input id="aq" type="search" placeholder="Nº do contrato, credor, termo, objetivo…" value="${esc(f.q)}" autocomplete="off"></div>

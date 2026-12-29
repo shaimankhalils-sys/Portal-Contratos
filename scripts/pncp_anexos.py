@@ -27,7 +27,7 @@ PASTA_ITENS = "data/itens"
 LIMITE_MINUTOS = 40
 MAX_BYTES = 25 * 1024 * 1024
 RELER_SEM_PDF_DIAS = 7
-VERSAO = 3                  # versão do leitor; ao mudar, as tabelas guardadas são relidas      # contrato/termo sem PDF publicado: procura de novo depois desse prazo
+VERSAO = 4                  # versão do leitor; ao mudar, as tabelas guardadas são relidas      # contrato/termo sem PDF publicado: procura de novo depois desse prazo
 
 INICIO = time.time()
 LOG = []
@@ -153,7 +153,7 @@ def ler_documentos(base):
             continue
         if itens or anexo:  # guarda o trecho da tabela (sem o restante do documento) para reler sem baixar
             reg = {"st": "ok" if itens else "sem_itens", "lido": hoje_iso(), "v": VERSAO, "pdf": url, "titulo": titulo,
-                   "itens": itens, "total_doc": total, "anexo": anexo[:60000], "tabs": tabs[:20]}
+                   "itens": itens, "total_doc": total, "anexo": anexo[:250000], "tabs": tabs[:120]}
             if not itens:
                 reg["obs"] = [f"{titulo}: tabela de itens não reconhecida | trecho: {re.sub(chr(10), ' ', anexo[:260])}"]
             return reg
@@ -172,7 +172,10 @@ def precisa_ler(reg):
     if not reg:
         return "baixar"
     if reg.get("v", 1) < VERSAO:
-        return "reler" if reg.get("anexo") else "baixar"
+        a = reg.get("anexo") or ""
+        # até a versão 3 o trecho guardado parava em 400 linhas e 20 tabelas: esses PDFs são baixados de novo
+        cortado = reg.get("v", 1) < 4 and (a.count("\n") >= 399 or len(a) >= 59999 or len(reg.get("tabs") or []) >= 20)
+        return "reler" if a and not cortado else "baixar"
     if reg["st"] != "ok" and velho(reg, RELER_SEM_PDF_DIAS):
         return "baixar"
     return None

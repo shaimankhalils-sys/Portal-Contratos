@@ -104,7 +104,16 @@ def recorta(texto):
         prox = linhas[ini:ini + 12]
         if not any(CABECALHO.search(x) or LINHA_VALOR.match(x) for x in prox):
             continue
-        fim = next((j for j in range(ini + 1, len(linhas)) if FIM.match(linhas[j])), min(len(linhas), ini + 400) - 1)
+        # vai até o VALOR TOTAL que encerra a tabela: um total seguido de mais itens é subtotal de lote
+        fim, ultimo_valor = None, ini
+        for j in range(ini + 1, len(linhas)):
+            if LINHA_VALOR.match(linhas[j]):
+                ultimo_valor = j
+            elif FIM.match(linhas[j]) and not any(LINHA_VALOR.match(x) for x in linhas[j + 1:j + 30]):
+                fim = j
+                break
+        if fim is None:
+            fim = min(len(linhas) - 1, ultimo_valor + 8)
         return "\n".join(linhas[ini:fim + 1])
     return ""
 
@@ -115,15 +124,23 @@ def ler_anexo(texto):
     if not linhas:
         return [], None
     ini = 0
-    corpo, total_doc = [], None
+    corpo, totais = [], []
     for l in linhas[ini + 1:]:
-        if FIM.match(l):
+        if FIM.match(l):  # total do documento ou subtotal de um lote
             m = re.search(r"R\$\s*(\d[\d.]*,\d{2})", l)
-            total_doc = num(m.group(1)) if m else None
-            break
+            if m:
+                totais.append(num(m.group(1)))
+            continue
         if CABECALHO.search(l) or RODAPE.search(l) or re.fullmatch(r"-+\s*p\d+|\d+\s*/\s*\d+", l):
             continue
         corpo.append(l)
+
+    if not totais:
+        total_doc = None
+    elif len(totais) == 1 or abs(totais[-1] - sum(totais[:-1])) <= 1:
+        total_doc = totais[-1]          # um total, ou subtotais seguidos do total geral
+    else:
+        total_doc = round(sum(totais), 2)  # só subtotais de lote
 
     # localiza as linhas de valores
     idx = [i for i, l in enumerate(corpo) if LINHA_VALOR.match(l) and "R$" not in LINHA_VALOR.match(l).group("antes")]
